@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="280 200 980 470" fill="#111111">
+  <!-- Dumont · chapéu (aba inteira). Pinte com fill ou use como máscara CSS. -->
+  <defs><mask id="c" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="#fff"/><path d="M930 436 C760 458 560 530 430 606 C560 548 800 468 1040 450 Z" fill="#000"/></mask></defs>
+  <path d="M522 433 C540 350 565 290 600 252 C628 222 668 214 708 226 C735 234 752 242 772 242 C792 242 810 234 838 226 C878 214 922 224 958 268 C990 312 1015 380 1030 438 C900 420 700 405 522 433 Z"/>
+  <path mask="url(#c)" d="M300 578 C300 515 520 440 800 437 C1000 435 1230 465 1235 495 C1240 535 1000 645 650 652 C520 652 385 632 335 612 C306 601 298 590 300 578 Z"/>
+</svg>

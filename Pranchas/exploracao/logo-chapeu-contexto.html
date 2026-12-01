@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dumont — chapéu em contexto</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --fundo: #EFEBE3; --creme: #F7F4EE; --tinta: #111; --azul: #0E1330; --suave: #7A766D; --linha: #00000014; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--fundo); font-family: "Instrument Sans", sans-serif; color: var(--tinta); padding: 56px; }
+  .pagina { max-width: 1400px; margin: 0 auto; display: grid; gap: 20px; }
+  .rot { font: 500 12px "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+  .bloco { background: var(--creme); border-radius: 20px; padding: 36px; position: relative; }
+  .bloco > .rot { position: absolute; top: 24px; left: 28px; }
+  .wm { font-family: "Archivo"; font-variation-settings: "wdth" 112; font-weight: 600; letter-spacing: .14em; }
+  .chapeu { fill: currentColor; }
+
+  /* lockup */
+  .lockups { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+  .lockup-h { display: flex; align-items: center; gap: 30px; justify-content: center; height: 300px; }
+  .lockup-h svg { width: 190px; }
+  .lockup-h .wm { font-size: 72px; }
+  .lockup-v { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; height: 300px; background: var(--azul); color: #fff; border-radius: 20px; }
+  .lockup-v svg { width: 150px; }
+  .lockup-v .wm { font-size: 34px; }
+  .lockup-v .slogan { font-size: 15px; opacity: .7; letter-spacing: .02em; }
+
+  /* cauda */
+  .cauda { height: 520px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(180deg, #DCE3EE 0%, #EEF0F2 70%, #F7F4EE 100%); }
+  .cauda svg { width: 1240px; margin-left: 120px; }
+
+  /* linha de baixo */
+  .tres { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+  .bilhete-wrap { display: grid; place-items: center; height: 380px; }
+  .bilhete { width: 760px; height: 280px; background: #fff; border-radius: 16px; display: grid; grid-template-columns: 1fr 190px; box-shadow: 0 24px 48px -28px #0003; }
+  .bilhete .corpo { padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+  .bilhete .cab { display: flex; justify-content: space-between; align-items: center; }
+  .bilhete .cab .marca { display: flex; align-items: center; gap: 12px; }
+  .bilhete .cab svg { width: 46px; }
+  .bilhete .cab .wm { font-size: 15px; }
+  .bilhete .rota { display: flex; align-items: baseline; gap: 22px; font-family: "Archivo"; font-variation-settings: "wdth" 112; font-weight: 600; font-size: 64px; letter-spacing: .02em; }
+  .bilhete .rota small { font: 400 13px "DM Mono", monospace; color: var(--suave); display: block; letter-spacing: .08em; }
+  .bilhete .rota .seta { font-size: 26px; color: var(--suave); }
+  .bilhete .dados { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .k { font: 500 10px "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+  .v { font: 500 16px "DM Mono", monospace; margin-top: 4px; }
+  .bilhete .canhoto { border-left: 2px dashed var(--linha); padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .bilhete .assento { font-family: "Archivo"; font-variation-settings: "wdth" 112; font-weight: 600; font-size: 56px; }
+  .barras { height: 46px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 7px, transparent 7px 9px, #111 9px 10px, transparent 10px 13px); }
+
+  .icones { display: flex; gap: 26px; align-items: center; justify-content: center; height: 380px; }
+  .icone { width: 132px; height: 132px; border-radius: 30px; display: grid; place-items: center; box-shadow: 0 18px 36px -22px #0005; }
+  .icone svg { width: 96px; }
+
+  /* navbar */
+  .nav { height: 76px; border-radius: 14px; background: #fff; display: flex; align-items: center; padding: 0 28px; gap: 40px; margin-top: 26px; }
+  .nav .marca { display: flex; align-items: center; gap: 12px; }
+  .nav .marca svg { width: 40px; }
+  .nav .marca .wm { font-size: 16px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; font-size: 15px; color: #333; }
+  .nav .acao { margin-left: auto; display: flex; gap: 14px; align-items: center; font-size: 14px; }
+  .nav .botao { background: var(--tinta); color: #fff; padding: 10px 18px; border-radius: 999px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <mask id="m2" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="#fff"/><path d="M925 437 C770 452 540 530 372 668 L462 690 C610 575 820 470 1030 452 L1030 425 L925 425 Z" fill="#000"/></mask>
+    <symbol id="chapeu" viewBox="280 200 980 470">
+      <path d="M522 433 C540 350 565 290 600 252 C628 222 668 214 708 226 C735 234 752 242 772 242 C792 242 810 234 838 226 C878 214 922 224 958 268 C990 312 1015 380 1030 438 C900 420 700 405 522 433 Z"/>
+      <path mask="url(#m2)" d="M300 578 C300 515 520 440 800 437 C900 436 980 445 1030 452 C1130 460 1228 472 1235 495 C1240 535 1000 645 650 652 C520 652 385 632 335 612 C306 601 298 590 300 578 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="pagina">
+
+  <div class="lockups">
+    <section class="bloco"><span class="rot">Assinatura</span>
+      <div class="lockup-h"><svg viewBox="0 0 980 470" class="chapeu"><use href="#chapeu" width="980" height="470"/></svg><span class="wm">DUMONT</span></div>
+    </section>
+    <section class="lockup-v">
+      <svg viewBox="0 0 980 470" class="chapeu"><use href="#chapeu" width="980" height="470"/></svg>
+      <span class="wm">DUMONT</span>
+      <span class="slogan">A gente inventou isso.</span>
+    </section>
+  </div>
+
+  <section class="bloco cauda"><span class="rot">Cauda</span>
+    <svg viewBox="0 0 1200 460">
+      <!-- fuselagem traseira -->
+      <path d="M0 250 L720 250 C820 250 930 236 1040 196 L1110 176 L1112 204 C1010 268 880 330 700 340 L0 340 Z" fill="#fff"/>
+      <path d="M0 312 L700 312 C860 306 980 262 1100 200 L1112 204 C1010 268 880 330 700 340 L0 340 Z" fill="#E4E1DA"/>
+      <g fill="#1d2233"><rect x="40" y="270" width="16" height="22" rx="8"/><rect x="90" y="270" width="16" height="22" rx="8"/><rect x="140" y="270" width="16" height="22" rx="8"/><rect x="190" y="270" width="16" height="22" rx="8"/><rect x="240" y="270" width="16" height="22" rx="8"/><rect x="290" y="270" width="16" height="22" rx="8"/><rect x="340" y="270" width="16" height="22" rx="8"/><rect x="390" y="270" width="16" height="22" rx="8"/><rect x="440" y="270" width="16" height="22" rx="8"/></g>
+      <text x="520" y="296" font-family="Archivo" font-weight="600" font-size="30" letter-spacing="6" fill="#0E1330" style="font-variation-settings:'wdth' 112">DUMONT</text>
+      <!-- estabilizador vertical -->
+      <path d="M700 252 L930 30 Q942 18 962 18 L1082 18 L1062 228 C1000 240 860 252 700 252 Z" fill="#0E1330"/>
+      <!-- estabilizador horizontal -->
+      <path d="M955 226 L1128 196 L1136 208 L985 242 Z" fill="#1d2233"/>
+      <svg x="820" y="80" width="220" height="106" viewBox="0 0 980 470" fill="#fff"><use href="#chapeu" width="980" height="470"/></svg>
+      <text x="80" y="330" font-family="DM Mono" font-size="12" letter-spacing="3" fill="#8a867e">PR-DUM</text>
+    </svg>
+  </section>
+
+  <div class="tres">
+    <section class="bloco"><span class="rot">Cartão de embarque</span>
+      <div class="bilhete-wrap"><div class="bilhete">
+        <div class="corpo">
+          <div class="cab"><div class="marca"><svg viewBox="0 0 980 470" class="chapeu"><use href="#chapeu" width="980" height="470"/></svg><span class="wm">DUMONT</span></div><span class="k">Cartão de embarque</span></div>
+          <div class="rota"><div>GRU<small>SÃO PAULO</small></div><span class="seta">→</span><div>CDG<small>PARIS</small></div></div>
+          <div class="dados"><div><div class="k">Voo</div><div class="v">DU 1906</div></div><div><div class="k">Data</div><div class="v">12 NOV</div></div><div><div class="k">Portão</div><div class="v">B14</div></div><div><div class="k">Embarque</div><div class="v">21:40</div></div></div>
+        </div>
+        <div class="canhoto"><div><div class="k">Assento</div><div class="assento">2A</div></div><div class="barras"></div></div>
+      </div></div>
+    </section>
+    <section class="bloco"><span class="rot">App</span>
+      <div class="icones">
+        <div class="icone" style="background:#F7F4EE;color:#111"><svg viewBox="0 0 980 470" fill="currentColor"><use href="#chapeu" width="980" height="470"/></svg></div>
+        <div class="icone" style="background:#0E1330;color:#fff"><svg viewBox="0 0 980 470" fill="currentColor"><use href="#chapeu" width="980" height="470"/></svg></div>
+        <div class="icone" style="background:#111;color:#fff"><svg viewBox="0 0 980 470" fill="currentColor"><use href="#chapeu" width="980" height="470"/></svg></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="bloco"><span class="rot">Site</span>
+    <nav class="nav">
+      <div class="marca"><svg viewBox="0 0 980 470" class="chapeu"><use href="#chapeu" width="980" height="470"/></svg><span class="wm">DUMONT</span></div>
+      <ul><li>Voos</li><li>Destinos</li><li>Experiência a bordo</li><li>Milhas</li></ul>
+      <div class="acao"><span>PT · EN</span><span class="botao">Entrar</span></div>
+    </nav>
+  </section>
+
+</div>
+</body>
+</html>

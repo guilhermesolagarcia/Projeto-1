@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dumont — chapéu em vetor</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --fundo: #F4F1EA; --tinta: #111; --suave: #77736A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--fundo); font-family: "Instrument Sans", sans-serif; color: var(--tinta); padding: 64px; }
+  header { max-width: 1480px; margin: 0 auto 40px; display: flex; justify-content: space-between; align-items: baseline; }
+  h1 { font-size: 28px; font-weight: 600; }
+  header p, .topo { font: 500 13px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+  .grade { max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: #fff; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 26px; }
+  .topo { display: flex; justify-content: space-between; }
+  .topo b { color: var(--tinta); font-weight: 500; }
+  .grande { height: 260px; display: grid; place-items: center; }
+  .grande svg { width: 340px; }
+  .testes { display: flex; align-items: center; gap: 22px; border-top: 1px solid #00000012; padding-top: 22px; }
+  .escuro { margin-left: auto; background: #111; border-radius: 12px; padding: 14px 18px; display: flex; gap: 16px; align-items: center; }
+  .card p { font-size: 14px; line-height: 1.55; color: var(--suave); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- copa original (vinco duplo) e copa suave -->
+    <path id="copa-orig" d="M522 433 C540 350 565 290 600 250 C625 222 660 215 700 232 C730 245 750 256 772 256 C795 256 820 240 850 228 C890 213 930 228 960 270 C990 315 1015 380 1030 438 C900 420 700 405 522 433 Z"/>
+    <path id="copa-suave" d="M522 433 C540 350 565 290 600 252 C628 222 668 214 708 226 C735 234 752 242 772 242 C792 242 810 234 838 226 C878 214 922 224 958 268 C990 312 1015 380 1030 438 C900 420 700 405 522 433 Z"/>
+    <path id="aba" d="M300 578 C300 515 520 440 800 437 C1000 435 1230 465 1235 495 C1240 535 1000 645 650 652 C520 652 385 632 335 612 C306 601 298 590 300 578 Z"/>
+    <path id="aba2" d="M300 578 C300 515 520 440 800 437 C900 436 980 445 1030 452 C1130 460 1228 472 1235 495 C1240 535 1000 645 650 652 C520 652 385 632 335 612 C306 601 298 590 300 578 Z"/>
+
+    <!-- corte fiel: abre conforme desce (rastro em perspectiva) -->
+    <mask id="m-fiel"><rect x="0" y="0" width="1536" height="1024" fill="#fff"/><path d="M930 436 C760 455 525 522 378 622 L474 640 C605 553 805 466 1035 450 Z" fill="#000"/></mask>
+    <!-- corte mais à direita: lado esquerdo da aba mais encorpado -->
+    <mask id="m-equi"><rect x="0" y="0" width="1536" height="1024" fill="#fff"/><path d="M925 437 C770 452 540 530 372 668 L462 690 C610 575 820 470 1030 452 L1030 425 L925 425 Z" fill="#000"/></mask>
+    <!-- corte que termina em ponta antes da borda: aba inteira -->
+    <mask id="m-inteira"><rect x="0" y="0" width="1536" height="1024" fill="#fff"/><path d="M930 436 C760 458 560 530 430 606 C560 548 800 468 1040 450 Z" fill="#000"/></mask>
+
+    <symbol id="v1" viewBox="280 200 980 470"><use href="#copa-orig"/><g mask="url(#m-fiel)"><use href="#aba"/></g></symbol>
+    <symbol id="v2" viewBox="280 200 980 470"><use href="#copa-suave"/><g mask="url(#m-equi)"><use href="#aba2"/></g></symbol>
+    <symbol id="v3" viewBox="280 200 980 470"><use href="#copa-suave"/><g mask="url(#m-inteira)"><use href="#aba"/></g></symbol>
+  </defs>
+</svg>
+
+<header><h1>Dumont · Chapéu em vetor</h1><p>Rastro · 3 acabamentos</p></header>
+
+<main class="grade">
+  <article class="card">
+    <div class="topo"><b>1 · Fiel</b><span>igual à IA, limpo</span></div>
+    <div class="grande"><svg viewBox="0 0 980 470"><use href="#v1" width="980" height="470"/></svg></div>
+    <div class="testes"><svg width="64" height="31"><use href="#v1"/></svg><svg width="32" height="15"><use href="#v1"/></svg><svg width="16" height="8"><use href="#v1"/></svg>
+      <div class="escuro"><svg width="64" height="31" fill="#fff"><use href="#v1"/></svg><svg width="24" height="12" fill="#fff"><use href="#v1"/></svg></div></div>
+    <p>A imagem da IA redesenhada em vetor: curvas lisas, nada mudado. O corte abre conforme desce, como um rastro vindo na nossa direção.</p>
+  </article>
+
+  <article class="card">
+    <div class="topo"><b>2 · Equilibrado</b><span>ajuste fino</span></div>
+    <div class="grande"><svg viewBox="0 0 980 470"><use href="#v2" width="980" height="470"/></svg></div>
+    <div class="testes"><svg width="64" height="31"><use href="#v2"/></svg><svg width="32" height="15"><use href="#v2"/></svg><svg width="16" height="8"><use href="#v2"/></svg>
+      <div class="escuro"><svg width="64" height="31" fill="#fff"><use href="#v2"/></svg><svg width="24" height="12" fill="#fff"><use href="#v2"/></svg></div></div>
+    <p>Corte mais para a direita, para o lado esquerdo da aba não virar lasca. Topo da copa mais suave, menos "detetive".</p>
+  </article>
+
+  <article class="card">
+    <div class="topo"><b>3 · Aba inteira</b><span>uma peça só</span></div>
+    <div class="grande"><svg viewBox="0 0 980 470"><use href="#v3" width="980" height="470"/></svg></div>
+    <div class="testes"><svg width="64" height="31"><use href="#v3"/></svg><svg width="32" height="15"><use href="#v3"/></svg><svg width="16" height="8"><use href="#v3"/></svg>
+      <div class="escuro"><svg width="64" height="31" fill="#fff"><use href="#v3"/></svg><svg width="24" height="12" fill="#fff"><use href="#v3"/></svg></div></div>
+    <p>O corte sai da fita e termina em ponta antes da borda: a aba continua uma peça só, e o rastro afina como se sumisse no céu.</p>
+  </article>
+</main>
+
+</body>
+</html>

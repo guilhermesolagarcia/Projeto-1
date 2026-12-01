@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dumont — logo chapéu</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --fundo: #F4F1EA; --card: #FFFFFF; --tinta: #111111; --suave: #77736A; --escuro: #111111; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--fundo); font-family: "Instrument Sans", sans-serif; color: var(--tinta); padding: 64px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 40px; max-width: 1480px; margin-inline: auto; }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+  header p { font: 500 13px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+  .grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1480px; margin: 0 auto; }
+  .card { background: var(--card); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 22px; }
+  .topo { display: flex; justify-content: space-between; font: 500 12px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+  .topo b { color: var(--tinta); font-weight: 500; }
+  .grande { height: 200px; display: grid; place-items: center; }
+  .grande svg { width: 220px; height: auto; }
+  .testes { display: flex; align-items: center; gap: 18px; border-top: 1px solid #00000012; padding-top: 18px; }
+  .escuro { margin-left: auto; background: var(--escuro); color: #fff; border-radius: 10px; width: 64px; height: 44px; display: grid; place-items: center; }
+  .card p { font-size: 14px; line-height: 1.5; color: var(--suave); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Peças base (viewBox 0 0 200 120) -->
+    <path id="copa" d="M56 88 L63 46 Q66 32 82 30 Q94 29 100 33 Q106 29 118 30 Q134 32 137 46 L144 88 Z"/>
+    <path id="aba"  d="M6 84 Q20 90 50 86 L150 86 Q180 90 194 84 Q190 98 150 99 L50 99 Q10 98 6 84 Z"/>
+    <path id="fita" d="M58 70 L142 70 L144 86 L56 86 Z"/>
+
+    <mask id="m-b"><rect width="200" height="120" fill="#fff"/><use href="#fita" fill="#000"/></mask>
+    <mask id="m-c"><rect width="200" height="120" fill="#fff"/><path d="M57 68 L143 76 L144 82 L56 86 Z" fill="#000"/></mask>
+    <mask id="m-f"><rect width="200" height="120" fill="#fff"/><path d="M88 44 H99 A17 17 0 0 1 99 78 H88 Z" fill="#000"/></mask>
+
+    <symbol id="v-a" viewBox="0 0 200 120"><use href="#copa"/><use href="#aba"/></symbol>
+    <symbol id="v-b" viewBox="0 0 200 120"><g mask="url(#m-b)"><use href="#copa"/></g><use href="#aba"/></symbol>
+    <symbol id="v-c" viewBox="0 0 200 120"><g mask="url(#m-c)"><use href="#copa"/></g><use href="#aba"/></symbol>
+    <symbol id="v-d" viewBox="0 0 200 120"><use href="#copa"/><path d="M4 90 C4 79 40 79 72 84 L196 92 C130 99 40 102 4 90 Z"/></symbol>
+    <symbol id="v-e" viewBox="0 0 200 120"><g transform="rotate(-11 100 70)"><use href="#copa"/><use href="#aba"/></g></symbol>
+    <symbol id="v-f" viewBox="0 0 200 120"><g mask="url(#m-f)"><use href="#copa"/></g><use href="#aba"/></symbol>
+    <symbol id="v-g" viewBox="0 0 200 120"><path d="M60 78 V46 Q60 30 76 30 H124 Q140 30 140 46 V78 Z"/><rect x="14" y="86" width="172" height="12" rx="6"/></symbol>
+    <symbol id="v-h" viewBox="0 0 200 120"><g transform="rotate(-11 100 70)"><g mask="url(#m-f)"><use href="#copa"/></g><use href="#aba"/></g></symbol>
+  </defs>
+</svg>
+
+<header><h1>Dumont · Chapéu</h1><p>8 variações · chapado, uma cor</p></header>
+
+<main class="grade">
+  <!-- Cada card: grande, 48/24/16 px e no escuro -->
+  <article class="card"><div class="topo"><b>A · Silhueta</b><span>base</span></div>
+    <div class="grande"><svg viewBox="0 0 200 120"><use href="#v-a"/></svg></div>
+    <div class="testes"><svg width="48" height="29"><use href="#v-a"/></svg><svg width="24" height="15"><use href="#v-a"/></svg><svg width="16" height="10"><use href="#v-a"/></svg><div class="escuro"><svg width="40" height="24" fill="#fff"><use href="#v-a"/></svg></div></div>
+    <p>O panamá puro: copa com o vinco no topo e a aba levantada nas pontas.</p></article>
+
+  <article class="card"><div class="topo"><b>B · Fita vazada</b><span>detalhe</span></div>
+    <div class="grande"><svg viewBox="0 0 200 120"><use href="#v-b"/></svg></div>
+    <div class="testes"><svg width="48" height="29"><use href="#v-b"/></svg><svg width="24" height="15"><use href="#v-b"/></svg><svg width="16" height="10"><use href="#v-b"/></svg><div class="escuro"><svg width="40" height="24" fill="#fff"><use href="#v-b"/></svg></div></div>
+    <p>A fita do chapéu vira um vazio. É o "caroço" mais simples possível.</p></article>
+
+  <article class="card"><div class="topo"><b>C · Fita em rastro</b><span>detalhe</span></div>
+    <div class="grande"><svg viewBox="0 0 200 120"><use href="#v-c"/></svg></div>
+    <div class="testes"><svg width="48" height="29"><use href="#v-c"/></svg><svg width="24" height="15"><use href="#v-c"/></svg><svg width="16" height="10"><use href="#v-c"/></svg><div class="escuro"><svg width="40" height="24" fill="#fff"><use href="#v-c"/></svg></div></div>
+    <p>A fita vazada afina para a direita, como um rastro: o chapéu "em movimento".</p></article>
+
+  <article class="card"><div class="topo"><b>D · Aba de asa</b><span>detalhe</span></div>
+    <div class="grande"><svg viewBox="0 0 200 120"><use href="#v-d"/></svg></div>
+    <div class="testes"><svg width="48" height="29"><use href="#v-d"/></svg><svg width="24" height="15"><use href="#v-d"/></svg><svg width="16" height="10"><use href="#v-d"/></svg><div class="escuro"><svg width="40" height="24" fill="#fff"><use href="#v-d"/></svg></div></div>
+    <p>A aba tem o perfil de uma asa: borda redonda na frente, fina atrás.</p></article>
+
+  <article class="card"><div class="topo"><b>E · Inclinado</b><span>atitude</span></div>
+    <div class="grande"><svg viewBox="0 0 200 120"><use href="#v-e"/></svg></div>
+    <div class="testes"><svg width="48" height="29"><use href="#v-e"/></svg><svg width="24" height="15"><use href="#v-e"/></svg><svg width="16" height="10"><use href="#v-e"/></svg><div class="escuro"><svg width="40" height="24" fill="#fff"><use href="#v-e"/></svg></div></div>
+    <p>O mesmo chapéu de lado, com charme. Combina com "A gente inventou isso."</p></article>
+
+  <article class="card"><div class="topo"><b>F · D vazado</b><span>detalhe</span></div>
+    <div class="grande"><svg viewBox="0 0 200 120"><use href="#v-f"/></svg></div>
+    <div class="testes"><svg width="48" height="29"><use href="#v-f"/></svg><svg width="24" height="15"><use href="#v-f"/></svg><svg width="16" height="10"><use href="#v-f"/></svg><div class="escuro"><svg width="40" height="24" fill="#fff"><use href="#v-f"/></svg></div></div>
+    <p>Um D vazado na copa, como o caroço da manga. Chapéu + inicial.</p></article>
+
+  <article class="card"><div class="topo"><b>G · Geométrico</b><span>mínimo</span></div>
+    <div class="grande"><svg viewBox="0 0 200 120"><use href="#v-g"/></svg></div>
+    <div class="testes"><svg width="48" height="29"><use href="#v-g"/></svg><svg width="24" height="15"><use href="#v-g"/></svg><svg width="16" height="10"><use href="#v-g"/></svg><div class="escuro"><svg width="40" height="24" fill="#fff"><use href="#v-g"/></svg></div></div>
+    <p>Duas formas só: a copa e a aba, separadas pela fita em branco.</p></article>
+
+  <article class="card"><div class="topo"><b>H · Inclinado + D</b><span>mistura</span></div>
+    <div class="grande"><svg viewBox="0 0 200 120"><use href="#v-h"/></svg></div>
+    <div class="testes"><svg width="48" height="29"><use href="#v-h"/></svg><svg width="24" height="15"><use href="#v-h"/></svg><svg width="16" height="10"><use href="#v-h"/></svg><div class="escuro"><svg width="40" height="24" fill="#fff"><use href="#v-h"/></svg></div></div>
+    <p>E com F juntos: o chapéu de lado com o D vazado.</p></article>
+</main>
+
+</body>
+</html>
