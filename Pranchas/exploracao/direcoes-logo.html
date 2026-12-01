@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dumont — direções de logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --creme: #F4F1EA;
+    --creme-2: #EAE5DA;
+    --tinta: #0E1330;
+    --suave: #6B6F80;
+    --rastro: linear-gradient(158deg, #0A1FB8 0%, #1E46FF 30%, #C9D3FF 50%, #FFE6CC 56%, #FF7A1F 67%, #E3122F 80%, #1A0A14 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d4c8; font-family: "Instrument Sans", sans-serif; color: var(--tinta); }
+  .prancha {
+    width: 1600px; height: 1000px; background: var(--creme);
+    display: grid; grid-template-columns: 900px 700px; grid-template-rows: 1fr 300px;
+    margin: 0 auto 40px; position: relative; overflow: hidden;
+  }
+  .grao::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: .55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .marca { padding: 64px 72px; display: flex; flex-direction: column; }
+  .rotulo { font: 500 14px/1 "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); display: flex; justify-content: space-between; }
+  .rotulo b { color: var(--tinta); font-weight: 500; }
+  .centro { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+  .slogan { font-size: 30px; }
+  .nota { font-size: 15px; line-height: 1.5; color: var(--suave); max-width: 640px; }
+  .cauda { background: var(--creme-2); position: relative; display: grid; place-items: center; }
+  .cauda svg { width: 560px; height: auto; }
+  .cauda .leg { position: absolute; bottom: 24px; left: 32px; font: 500 12px "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+  .rodape { grid-column: 1 / -1; border-top: 1px solid #0E133022; display: flex; align-items: center; gap: 48px; padding: 0 72px; }
+  .rodape .leg { font: 500 12px "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); writing-mode: vertical-rl; transform: rotate(180deg); }
+
+  /* bilhete */
+  .bilhete { width: 1100px; height: 210px; background: #fff; border-radius: 18px; display: grid; grid-template-columns: 230px 1fr 170px; overflow: hidden; box-shadow: 0 20px 40px -24px #0E133055; }
+  .bilhete .arte { background: var(--rastro); position: relative; display: flex; align-items: flex-end; padding: 20px; color: #fff; }
+  .bilhete .dados { padding: 26px 34px; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: auto 1fr auto; gap: 6px 24px; }
+  .bilhete .rota { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 22px; }
+  .bilhete .k { font: 500 11px "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+  .bilhete .v { font: 500 18px "DM Mono", monospace; }
+  .bilhete .canhoto { border-left: 2px dashed #0E133022; padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .barras { height: 54px; background: repeating-linear-gradient(90deg, var(--tinta) 0 2px, transparent 2px 4px, var(--tinta) 4px 7px, transparent 7px 9px, var(--tinta) 9px 10px, transparent 10px 13px); }
+
+  /* ---------- A · Belle Époque ---------- */
+  #a .wordmark { font-family: "Bodoni Moda", serif; font-variation-settings: "opsz" 96; font-weight: 500; font-size: 190px; line-height: .9; letter-spacing: -.01em; }
+  #a .wordmark i { font-style: italic; font-weight: 400; }
+  #a .slogan { font-family: "Bodoni Moda", serif; font-style: italic; font-size: 36px; }
+  #a .bilhete .rota span { font-family: "Bodoni Moda", serif; font-size: 58px; font-weight: 500; }
+  #a .bilhete .arte { font-family: "Bodoni Moda", serif; font-style: italic; font-size: 30px; }
+
+  /* ---------- B · Engenharia de 1906 ---------- */
+  #b, #b * { font-family: "Archivo", sans-serif; }
+  #b .rotulo, #b .bilhete .k, #b .bilhete .v, #b .leg { font-family: "DM Mono", monospace; }
+  #b .wordmark { font-variation-settings: "wdth" 125; font-weight: 600; font-size: 104px; letter-spacing: .12em; line-height: 1; }
+  #b .reg { font: 500 18px "DM Mono", monospace; letter-spacing: .3em; color: var(--suave); }
+  #b .slogan { font-variation-settings: "wdth" 100; font-weight: 500; }
+  #b .bilhete .rota span { font-variation-settings: "wdth" 125; font-weight: 600; font-size: 56px; letter-spacing: .08em; }
+  #b .bilhete .arte { font-variation-settings: "wdth" 125; font-weight: 600; letter-spacing: .2em; font-size: 16px; }
+
+  /* ---------- C · Monograma D ---------- */
+  #c, #c * { font-family: "Schibsted Grotesk", sans-serif; }
+  #c .rotulo, #c .bilhete .k, #c .bilhete .v, #c .leg { font-family: "DM Mono", monospace; }
+  #c .lockup { display: flex; align-items: center; gap: 44px; }
+  #c .wordmark { font-weight: 800; font-size: 128px; letter-spacing: -.035em; line-height: 1; display: flex; align-items: center; }
+  #c .wordmark svg { height: .74em; width: auto; margin: 0 .02em; }
+  #c .slogan { font-weight: 500; }
+  #c .bilhete .rota span { font-weight: 800; font-size: 58px; letter-spacing: -.03em; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g-rastro" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#0A1FB8"/><stop offset=".3" stop-color="#1E46FF"/>
+      <stop offset=".5" stop-color="#C9D3FF"/><stop offset=".56" stop-color="#FFE6CC"/>
+      <stop offset=".67" stop-color="#FF7A1F"/><stop offset=".8" stop-color="#E3122F"/>
+      <stop offset="1" stop-color="#1A0A14"/>
+    </linearGradient>
+    <filter id="grao-svg"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" result="t"/><feColorMatrix in="t" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .35"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="overlay"/></filter>
+    <path id="aviao" d="M0,-50 C4,-50 6,-44 6,-36 L6,-10 L48,12 L48,20 L6,8 L6,30 L18,40 L18,46 L0,41 L-18,46 L-18,40 L-6,30 L-6,8 L-48,20 L-48,12 L-6,-10 L-6,-36 C-6,-44 -4,-50 0,-50 Z"/>
+    <mask id="m-d">
+      <path d="M0 0 H62 A100 100 0 0 1 62 200 H0 Z" fill="#fff"/>
+      <use href="#aviao" transform="translate(66 100) rotate(45) scale(1.05)" fill="#000"/>
+    </mask>
+    <g id="cauda-forma"><path d="M70 470 L270 110 Q292 66 345 64 L470 64 L446 112 L380 470 Z"/></g>
+  </defs>
+</svg>
+
+<!-- ================= A ================= -->
+<section class="prancha grao" id="a">
+  <div class="marca">
+    <div class="rotulo"><b>Direção A · Belle Époque</b><span>Bodoni Moda + Instrument Sans</span></div>
+    <div class="centro">
+      <div class="wordmark">Dum<i>o</i>nt</div>
+      <div class="slogan">A gente inventou isso.</div>
+      <p class="nota">Paris, 1906. Serifa de alto contraste como nos letreiros e no relógio do Cartier. Elegante e histórica; o risco é parecer hotel de luxo.</p>
+    </div>
+  </div>
+  <div class="cauda">
+    <svg viewBox="0 0 540 520"><use href="#cauda-forma" fill="url(#g-rastro)" filter="url(#grao-svg)"/><text x="340" y="300" fill="#fff" font-family="Bodoni Moda" font-size="120" font-style="italic" text-anchor="middle" transform="rotate(-8 340 300)">D</text></svg>
+    <span class="leg">Cauda</span>
+  </div>
+  <div class="rodape">
+    <span class="leg">Bilhete</span>
+    <div class="bilhete">
+      <div class="arte">Paris</div>
+      <div class="dados">
+        <div class="rota"><span>GRU</span><span style="font-size:28px">→</span><span>CDG</span></div>
+        <div><div class="k">Voo</div><div class="v">DU 1906</div></div>
+        <div><div class="k">Data</div><div class="v">12 NOV</div></div>
+        <div><div class="k">Portão</div><div class="v">B14</div></div>
+        <div><div class="k">Assento</div><div class="v">2A</div></div>
+      </div>
+      <div class="canhoto"><div><div class="k">Embarque</div><div class="v">21:40</div></div><div class="barras"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="prancha grao" id="b">
+  <div class="marca">
+    <div class="rotulo"><b>Direção B · Engenharia de 1906</b><span>Archivo Expanded + DM Mono</span></div>
+    <div class="centro">
+      <div class="wordmark">DUMONT</div>
+      <div class="reg">PP-DU1906 · SÃO PAULO · PARIS</div>
+      <div class="slogan">A gente inventou isso.</div>
+      <p class="nota">Rigor de Lufthansa e Swissair, matrícula pintada na fuselagem, desenho técnico do 14-Bis. Contido como o kit Aero; o degradê e o slogan fazem o calor.</p>
+    </div>
+  </div>
+  <div class="cauda">
+    <svg viewBox="0 0 540 520"><use href="#cauda-forma" fill="url(#g-rastro)" filter="url(#grao-svg)"/><text x="318" y="300" fill="#fff" font-family="Archivo" font-weight="600" font-size="30" letter-spacing="8" style="font-variation-settings:'wdth' 125" text-anchor="middle" transform="rotate(-61 318 300)">DUMONT</text></svg>
+    <span class="leg">Cauda</span>
+  </div>
+  <div class="rodape">
+    <span class="leg">Bilhete</span>
+    <div class="bilhete">
+      <div class="arte">PARIS</div>
+      <div class="dados">
+        <div class="rota"><span>GRU</span><span style="font-size:28px">→</span><span>CDG</span></div>
+        <div><div class="k">Voo</div><div class="v">DU 1906</div></div>
+        <div><div class="k">Data</div><div class="v">12 NOV</div></div>
+        <div><div class="k">Portão</div><div class="v">B14</div></div>
+        <div><div class="k">Assento</div><div class="v">2A</div></div>
+      </div>
+      <div class="canhoto"><div><div class="k">Embarque</div><div class="v">21:40</div></div><div class="barras"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="prancha grao" id="c">
+  <div class="marca">
+    <div class="rotulo"><b>Direção C · Monograma D</b><span>Schibsted Grotesk + DM Mono</span></div>
+    <div class="centro">
+      <div class="lockup">
+        <svg viewBox="0 0 162 200" style="width:120px;height:148px;flex-shrink:0"><rect width="162" height="200" fill="url(#g-rastro)" mask="url(#m-d)"/></svg>
+        <div class="wordmark">DUM<svg viewBox="0 0 70 100"><rect x="7" y="7" width="56" height="86" rx="28" fill="none" stroke="currentColor" stroke-width="14"/></svg>NT</div>
+      </div>
+      <div class="slogan">A gente inventou isso.</div>
+      <p class="nota">Símbolo D com avião em espaço negativo, pintado com o degradê. No wordmark, o O vira a janela do avião. Moderno, como as marcas novas de Korean Air e JAL.</p>
+    </div>
+  </div>
+  <div class="cauda">
+    <svg viewBox="0 0 540 520"><use href="#cauda-forma" fill="url(#g-rastro)" filter="url(#grao-svg)"/><g transform="translate(300 190) scale(.62)"><rect width="162" height="200" fill="#fff" mask="url(#m-d)"/></g></svg>
+    <span class="leg">Cauda</span>
+  </div>
+  <div class="rodape">
+    <span class="leg">Bilhete</span>
+    <div class="bilhete">
+      <div class="arte"><svg viewBox="0 0 162 200" width="54"><rect width="162" height="200" fill="#fff" mask="url(#m-d)"/></svg></div>
+      <div class="dados">
+        <div class="rota"><span>GRU</span><span style="font-size:28px">→</span><span>CDG</span></div>
+        <div><div class="k">Voo</div><div class="v">DU 1906</div></div>
+        <div><div class="k">Data</div><div class="v">12 NOV</div></div>
+        <div><div class="k">Portão</div><div class="v">B14</div></div>
+        <div><div class="k">Assento</div><div class="v">2A</div></div>
+      </div>
+      <div class="canhoto"><div><div class="k">Embarque</div><div class="v">21:40</div></div><div class="barras"></div></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

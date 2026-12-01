@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dumont — conceitos de símbolo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --creme: #F4F1EA; --creme-2: #EAE5DA; --tinta: #0E1330; --suave: #6B6F80;
+    --rastro: linear-gradient(158deg, #0A1FB8 0%, #1E46FF 30%, #C9D3FF 50%, #FFE6CC 56%, #FF7A1F 67%, #E3122F 80%, #1A0A14 100%);
+    --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d4c8; font-family: "Instrument Sans", sans-serif; color: var(--tinta); padding: 40px 0; }
+  .prancha { width: 1600px; height: 1000px; margin: 0 auto 40px; display: grid; grid-template-columns: 640px 960px; background: var(--creme); overflow: hidden; }
+  .grad { background: var(--rastro); position: relative; color: #fff; }
+  .grad::after { content: ""; position: absolute; inset: 0; background-image: var(--ruido); mix-blend-mode: overlay; opacity: .6; pointer-events: none; }
+  .heroi { padding: 56px; display: flex; flex-direction: column; justify-content: space-between; }
+  .heroi .rot { font: 500 14px "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; position: relative; z-index: 1; }
+  .heroi .simb { display: grid; place-items: center; flex: 1; position: relative; z-index: 1; }
+  .heroi .simb svg { width: 400px; height: 400px; color: #fff; }
+  .heroi .hist { font-size: 16px; line-height: 1.5; max-width: 480px; position: relative; z-index: 1; opacity: .95; }
+  .lado { padding: 56px 64px; display: grid; grid-template-rows: auto auto 380px auto; gap: 36px; align-content: start; }
+  .lockup { display: flex; align-items: center; gap: 28px; }
+  .lockup svg { width: 104px; height: 104px; color: var(--tinta); flex-shrink: 0; }
+  .wm { font: 700 92px/1 "Schibsted Grotesk", sans-serif; letter-spacing: -.03em; }
+  .wm.larga { font-family: "Archivo"; font-variation-settings: "wdth" 125; font-weight: 600; font-size: 76px; letter-spacing: .1em; }
+  .slogan { font-size: 26px; margin-top: -12px; }
+  .aplic { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 20px; }
+  .tile { border-radius: 18px; background: var(--creme-2); position: relative; overflow: hidden; display: grid; place-items: center; }
+  .tile .leg { position: absolute; left: 16px; bottom: 14px; font: 500 11px "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); z-index: 2; }
+  .tile.grad .leg { color: #fff; }
+  .icone { width: 150px; height: 150px; border-radius: 36px; display: grid; place-items: center; box-shadow: 0 18px 36px -20px #0E133088; }
+  .icone svg { width: 96px; height: 96px; }
+  .sistema { font-size: 15px; line-height: 1.55; color: var(--suave); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .sistema b { color: var(--tinta); display: block; font: 500 12px "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#0A1FB8"/><stop offset=".3" stop-color="#1E46FF"/><stop offset=".5" stop-color="#C9D3FF"/>
+      <stop offset=".56" stop-color="#FFE6CC"/><stop offset=".67" stop-color="#FF7A1F"/><stop offset=".8" stop-color="#E3122F"/><stop offset="1" stop-color="#1A0A14"/>
+    </linearGradient>
+    <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" result="t"/><feColorMatrix in="t" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .35"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="overlay"/></filter>
+    <path id="aviao" d="M0,-50 C4,-50 6,-44 6,-36 L6,-10 L48,12 L48,20 L6,8 L6,30 L18,40 L18,46 L0,41 L-18,46 L-18,40 L-6,30 L-6,8 L-48,20 L-48,12 L-6,-10 L-6,-36 C-6,-44 -4,-50 0,-50 Z"/>
+    <path id="cauda" d="M70 470 L270 110 Q292 66 345 64 L470 64 L446 112 L380 470 Z"/>
+
+    <!-- 1 · 14-Bis visto de frente: asas de células tipo pipa, em V -->
+    <symbol id="s-14bis" viewBox="0 0 240 240">
+      <g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="rotate(-10 120 128)"><rect x="12" y="108" width="96" height="40"/><path d="M44 108 V148 M76 108 V148"/></g>
+        <g transform="rotate(10 120 128)"><rect x="132" y="108" width="96" height="40"/><path d="M164 108 V148 M196 108 V148"/></g>
+        <path d="M120 112 V168"/><path d="M104 168 H136"/>
+      </g>
+    </symbol>
+
+    <!-- 2 · O chapéu, o bigode e o colarinho: o rosto fica no vazio -->
+    <symbol id="s-chapeu" viewBox="0 0 200 200">
+      <mask id="m-fita"><rect width="200" height="200" fill="#fff"/><path d="M55 70 Q100 60 145 70 L146 80 Q100 70 54 80 Z" fill="#000"/><path d="M84 36 Q100 46 116 36 Q100 40 84 36 Z" fill="#000"/></mask>
+      <g fill="currentColor">
+        <g mask="url(#m-fita)"><path d="M52 86 L57 38 Q100 20 143 38 L148 86 Q100 77 52 86 Z"/></g>
+        <path d="M14 92 Q100 66 186 92 Q100 108 14 92 Z"/>
+        <path d="M100 138 C88 128 70 130 60 143 C75 138 88 143 100 145 C112 143 125 138 140 143 C130 130 112 128 100 138 Z"/>
+        <path d="M62 170 L100 160 L90 196 Z M138 170 L100 160 L110 196 Z"/>
+      </g>
+    </symbol>
+
+    <!-- 3 · A Torre é a haste do D, a rota é a curva -->
+    <symbol id="s-torre" viewBox="0 0 200 220">
+      <g fill="currentColor">
+        <path d="M30 208 Q44 150 47 100 L49 16 L51 16 L53 100 Q56 150 70 208 L60 208 Q50 176 40 208 Z"/>
+        <rect x="41" y="96" width="18" height="6"/><rect x="36" y="146" width="28" height="6"/>
+      </g>
+      <path d="M52 26 C178 26 196 196 56 204" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 0"/>
+      <use href="#aviao" fill="currentColor" transform="translate(150 64) rotate(52) scale(.36)"/>
+    </symbol>
+
+    <!-- 4 · Janela do avião com rebites -->
+    <symbol id="s-janela" viewBox="0 0 200 200">
+      <rect x="44" y="18" width="112" height="164" rx="56" fill="none" stroke="currentColor" stroke-width="14"/>
+      <rect x="62" y="36" width="76" height="128" rx="38" fill="url(#g)"/>
+      <g fill="currentColor"><circle cx="100" cy="6" r="5"/><circle cx="100" cy="194" r="5"/><circle cx="30" cy="60" r="5"/><circle cx="170" cy="60" r="5"/><circle cx="30" cy="140" r="5"/><circle cx="170" cy="140" r="5"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1 · 14-BIS ============ -->
+<section class="prancha">
+  <div class="grad heroi">
+    <div class="rot">Conceito 1 · O 14-Bis</div>
+    <div class="simb"><svg><use href="#s-14bis"/></svg></div>
+    <p class="hist">O 14-Bis visto de frente: asas feitas de células, como pipas em caixa, abertas em V. Nenhuma outra companhia pode ter esse desenho.</p>
+  </div>
+  <div class="lado">
+    <div class="lockup"><svg><use href="#s-14bis"/></svg><div class="wm larga">DUMONT</div></div>
+    <div class="slogan">A gente inventou isso.</div>
+    <div class="aplic">
+      <div class="tile"><svg viewBox="0 0 540 520" width="250"><use href="#cauda" fill="url(#g)" filter="url(#gr)"/><use href="#s-14bis" x="250" y="170" width="170" height="170" color="#fff"/></svg><span class="leg">Cauda</span></div>
+      <div class="tile"><div class="icone grad"><svg style="position:relative;z-index:1;color:#fff"><use href="#s-14bis"/></svg></div><span class="leg">App</span></div>
+      <div class="tile" style="background:repeating-linear-gradient(90deg,transparent 0 46px,#0E133030 46px 52px),repeating-linear-gradient(0deg,transparent 0 46px,#0E133030 46px 52px),var(--creme-2);"><div style="background:var(--creme);padding:18px 26px;border-radius:12px;font:600 15px 'Archivo';font-variation-settings:'wdth' 125;letter-spacing:.1em">CÉLULAS</div><span class="leg">Padrão</span></div>
+    </div>
+    <div class="sistema">
+      <div><b>Vira sistema</b>As células viram grade: padrão de tecido do kit, divisões do bilhete, blocos do site. Tudo "montado em caixas", como o avião.</div>
+      <div><b>Risco</b>Precisa de refinamento para ler como avião logo de cara, e não como peça geométrica abstrata.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · CHAPÉU ============ -->
+<section class="prancha">
+  <div class="grad heroi">
+    <div class="rot">Conceito 2 · O chapéu</div>
+    <div class="simb"><svg><use href="#s-chapeu"/></svg></div>
+    <p class="hist">Chapéu panamá, bigode e colarinho alto: o visual que fez o Santos Dumont ser reconhecido em Paris. O rosto não aparece, fica no vazio.</p>
+  </div>
+  <div class="lado">
+    <div class="lockup"><svg><use href="#s-chapeu"/></svg><div class="wm">Dumont</div></div>
+    <div class="slogan">A gente inventou isso.</div>
+    <div class="aplic">
+      <div class="tile"><svg viewBox="0 0 540 520" width="250"><use href="#cauda" fill="url(#g)" filter="url(#gr)"/><use href="#s-chapeu" x="250" y="160" width="170" height="170" color="#fff"/></svg><span class="leg">Cauda</span></div>
+      <div class="tile"><div class="icone" style="background:var(--creme)"><svg style="color:var(--tinta)"><use href="#s-chapeu"/></svg></div><span class="leg">App</span></div>
+      <div class="tile" style="gap:0"><div style="display:flex;gap:14px">
+        <svg width="70" height="70" style="color:var(--tinta)"><use href="#s-chapeu"/></svg>
+        <svg width="70" height="70" style="color:#FF7A1F"><use href="#s-chapeu"/></svg>
+        <svg width="70" height="70" style="color:#1E46FF"><use href="#s-chapeu"/></svg>
+        <svg width="70" height="70" style="color:#E3122F"><use href="#s-chapeu"/></svg>
+      </div><span class="leg">Personagem / adesivos</span></div>
+    </div>
+    <div class="sistema">
+      <div><b>Vira sistema</b>É o "Mangy" da Dumont: o personagem da camada expressiva. Só o chapéu vira ícone; o bigode vira o "sorriso" da marca em adesivos, kit e redes.</div>
+      <div><b>Risco</b>É o mais divertido, mas pode puxar para o caricato. Precisa equilibrar com o premium.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · TORRE ============ -->
+<section class="prancha">
+  <div class="grad heroi">
+    <div class="rot">Conceito 3 · A volta na Torre</div>
+    <div class="simb"><svg><use href="#s-torre"/></svg></div>
+    <p class="hist">A Torre Eiffel é a haste do D, e a rota do avião é a curva. A letra vira Paris e voo ao mesmo tempo. Brasil → Paris → mundo.</p>
+  </div>
+  <div class="lado">
+    <div class="lockup"><svg><use href="#s-torre"/></svg><div class="wm">Dumont</div></div>
+    <div class="slogan">A gente inventou isso.</div>
+    <div class="aplic">
+      <div class="tile"><svg viewBox="0 0 540 520" width="250"><use href="#cauda" fill="url(#g)" filter="url(#gr)"/><use href="#s-torre" x="250" y="150" width="170" height="187" color="#fff"/></svg><span class="leg">Cauda</span></div>
+      <div class="tile"><div class="icone grad"><svg style="position:relative;z-index:1;color:#fff"><use href="#s-torre"/></svg></div><span class="leg">App</span></div>
+      <div class="tile"><svg viewBox="0 0 300 180" width="280"><g fill="none" stroke="#0E1330" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"><path d="M40 140 C80 40 150 30 170 70"/><path d="M170 70 C200 20 250 20 262 60"/></g><g fill="#0E1330"><circle cx="40" cy="140" r="7"/><circle cx="170" cy="70" r="9"/><circle cx="262" cy="60" r="7"/></g><g font-family="DM Mono" font-size="12" fill="#0E1330" letter-spacing="2"><text x="22" y="166">GRU</text><text x="152" y="100">PARIS</text><text x="236" y="88">TÓQUIO</text></g></svg><span class="leg">Mapa de rotas</span></div>
+    </div>
+    <div class="sistema">
+      <div><b>Vira sistema</b>A curva da rota vira linguagem: mapas, animação de carregamento, o traço que liga origem e destino no bilhete e no site.</div>
+      <div><b>Detalhe</b>Na história real a volta na Torre foi de dirigível (1901); aqui ela vira a rota de um avião. Torre Eiffel em logo é comum, então o desenho precisa ser bem próprio.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · JANELA ============ -->
+<section class="prancha">
+  <div class="grad heroi">
+    <div class="rot">Conceito 4 · A janela com rebites</div>
+    <div class="simb"><svg><use href="#s-janela"/></svg></div>
+    <p class="hist">A moldura com parafusos do relógio de pulso que o Dumont pediu para voar vira a janela do avião com rebites. Dentro dela, sempre o céu em degradê.</p>
+  </div>
+  <div class="lado">
+    <div class="lockup"><svg><use href="#s-janela"/></svg><div class="wm">Dumont</div></div>
+    <div class="slogan">A gente inventou isso.</div>
+    <div class="aplic">
+      <div class="tile"><svg viewBox="0 0 540 520" width="250"><use href="#cauda" fill="#0E1330"/><use href="#s-janela" x="250" y="160" width="170" height="170" color="#fff"/></svg><span class="leg">Cauda</span></div>
+      <div class="tile"><div class="icone" style="background:var(--tinta)"><svg style="color:#fff"><use href="#s-janela"/></svg></div><span class="leg">App</span></div>
+      <div class="tile"><div style="display:flex;gap:16px;align-items:flex-end">
+        <div style="text-align:center"><div style="width:62px;height:92px;border-radius:31px;border:7px solid #0E1330;background:linear-gradient(180deg,#1E46FF,#C9D3FF 60%,#FF7A1F)"></div><div style="font:500 10px 'DM Mono';letter-spacing:.12em;margin-top:8px">PARIS</div></div>
+        <div style="text-align:center"><div style="width:62px;height:92px;border-radius:31px;border:7px solid #0E1330;background:linear-gradient(180deg,#2a0b3d,#E3122F 55%,#FFB36B)"></div><div style="font:500 10px 'DM Mono';letter-spacing:.12em;margin-top:8px">TÓQUIO</div></div>
+        <div style="text-align:center"><div style="width:62px;height:92px;border-radius:31px;border:7px solid #0E1330;background:linear-gradient(180deg,#06122e,#1d6b5a 55%,#7CF2C0)"></div><div style="font:500 10px 'DM Mono';letter-spacing:.12em;margin-top:8px">NORUEGA</div></div>
+      </div><span class="leg">Uma janela por destino</span></div>
+    </div>
+    <div class="sistema">
+      <div><b>Vira sistema</b>A janela é moldura de tudo: foto do destino no site, bilhete, rótulo do kit. Cada destino tem o seu céu dentro da janela (Noruega com aurora, Tóquio no pôr do sol).</div>
+      <div><b>Risco</b>Janela de avião é um tema conhecido; os rebites e o céu por destino é que fazem ser da Dumont.</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
